@@ -25,3 +25,17 @@
 		file_server
 	}
 }
+
+# 같은 서버의 manito 프로젝트 (/manito, docker 네트워크 wedding_default 에 연결됨)
+manito.dongchoi.com {
+	encode zstd gzip
+
+	# 보물찾기 실시간 서버 (WebSocket)
+	handle /ws* {
+		reverse_proxy manito-realtime-1:3001
+	}
+
+	handle {
+		reverse_proxy manito-app-1:3000
+	}
+}
